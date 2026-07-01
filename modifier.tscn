@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cht05otr0502c"]
+
+[ext_resource type="Script" uid="uid://wsuxj02fl2e3" path="res://addons/DialogueGraph/modifier.gd" id="1_7g44s"]
+
+[node name="Modifier" type="PanelContainer" unique_id=1604717693 node_paths=PackedStringArray("SignalNameNode")]
+script = ExtResource("1_7g44s")
+SignalNameNode = NodePath("MarginContainer/VBoxContainer/HBoxContainer/SignalName")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1023041778]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1899808447]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1860614942]
+layout_mode = 2
+text = "Modifier"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1642231460]
+layout_mode = 2
+
+[node name="Signal Name" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=974829791]
+layout_mode = 2
+text = "Signal Name"
+
+[node name="SignalName" type="TextEdit" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=49250240]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1065281075]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Remove"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Button" to="." method="queue_free"]

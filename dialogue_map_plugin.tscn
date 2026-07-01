@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://xj6ha12vf28c"]
+
+[ext_resource type="Script" uid="uid://bjseyh8rb8fie" path="res://addons/DialogueGraph/DialogueGraphControl.gd" id="1_2e6ql"]
+[ext_resource type="Script" uid="uid://bvwojgos0qrup" path="res://addons/DialogueGraph/graph_edit.gd" id="2_jvicj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rwflf"]
+bg_color = Color(0.18521962, 0.027752474, 0.044415288, 0.79607844)
+border_color = Color(0.8, 0.8, 0.8, 0.42745098)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0.097847156, 0.068584286, 0.06815832, 0.6)
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ncyd"]
+bg_color = Color(0.17091373, 0.14046177, 0.12714851, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jvicj"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.7227197, 0.6895124, 0.6608788, 1)
+border_width_left = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2123048, 0.21230489, 0.21230468, 1)
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xyrgb"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.45357805, 0.43256736, 0.40040883, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_color = Color(0.2123048, 0.21230489, 0.21230468, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_632qj"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.103012554, 0.060327463, 0.04578118, 0.6392157)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45490196, 0.43137255, 0.4, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="Theme" id="Theme_rwflf"]
+Button/styles/normal = SubResource("StyleBoxFlat_rwflf")
+Button/styles/pressed = SubResource("StyleBoxFlat_0ncyd")
+GraphNode/constants/separation = 15
+GraphNode/styles/panel = SubResource("StyleBoxFlat_jvicj")
+GraphNode/styles/titlebar = SubResource("StyleBoxFlat_xyrgb")
+Label/colors/font_color = Color(0.13413116, 0.05628425, 0.03728232, 1)
+TextEdit/styles/normal = SubResource("StyleBoxFlat_632qj")
+TooltipLabel/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+
+[node name="DialogueMap" type="Control" unique_id=1952698074]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_rwflf")
+script = ExtResource("1_2e6ql")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1527364874]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuBar" type="MenuBar" parent="VBoxContainer" unique_id=2093798751]
+layout_mode = 2
+
+[node name="File" type="PopupMenu" parent="VBoxContainer/MenuBar" unique_id=146889973]
+item_count = 4
+item_0/text = "New"
+item_0/id = 0
+item_1/text = "Load"
+item_1/id = 1
+item_2/text = "Save"
+item_2/id = 2
+item_3/text = "Save As"
+item_3/id = 3
+
+[node name="Add" type="PopupMenu" parent="VBoxContainer/MenuBar" unique_id=958496425]
+unique_name_in_owner = true
+item_count = 3
+item_0/text = "NPC Block"
+item_0/id = 0
+item_1/text = "PC Block"
+item_1/id = 1
+item_2/text = "Start Block"
+item_2/id = 2
+
+[node name="Filename" type="Label" parent="VBoxContainer/MenuBar" unique_id=309063273]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.55803305, 0.31192595, 0.2623378, 1)
+
+[node name="GraphEdit" type="GraphEdit" parent="VBoxContainer" unique_id=1465055829]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+type_names = {
+0: "DialogueBlock"
+}
+script = ExtResource("2_jvicj")
+
+[node name="Warning" type="Label" parent="VBoxContainer" unique_id=298748988]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=901570098]
+display_mode = 1
+filters = PackedStringArray("*.tres")
+
+[connection signal="id_pressed" from="VBoxContainer/MenuBar/File" to="." method="file"]
+[connection signal="id_pressed" from="VBoxContainer/MenuBar/Add" to="." method="addBlock"]
+[connection signal="connection_request" from="VBoxContainer/GraphEdit" to="VBoxContainer/GraphEdit" method="_on_connection_request"]
+[connection signal="copy_nodes_request" from="VBoxContainer/GraphEdit" to="VBoxContainer/GraphEdit" method="_on_copy_nodes_request"]
+[connection signal="cut_nodes_request" from="VBoxContainer/GraphEdit" to="VBoxContainer/GraphEdit" method="_on_cut_nodes_request"]
+[connection signal="delete_nodes_request" from="VBoxContainer/GraphEdit" to="VBoxContainer/GraphEdit" method="_on_delete_nodes_request"]
+[connection signal="disconnection_request" from="VBoxContainer/GraphEdit" to="VBoxContainer/GraphEdit" method="_on_disconnection_request"]
+[connection signal="node_deselected" from="VBoxContainer/GraphEdit" to="VBoxContainer/GraphEdit" method="_on_node_deselected"]
+[connection signal="node_selected" from="VBoxContainer/GraphEdit" to="VBoxContainer/GraphEdit" method="_on_node_selected"]
+[connection signal="paste_nodes_request" from="VBoxContainer/GraphEdit" to="VBoxContainer/GraphEdit" method="_on_paste_nodes_request"]

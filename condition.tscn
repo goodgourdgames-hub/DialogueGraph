@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://l8om6m2e1npy"]
+
+[node name="Condition" type="PanelContainer" unique_id=678392606]
+offset_right = 405.0
+offset_bottom = 151.0
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=82087218]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1599320416]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1019274132]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="MoveUp" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1728424773]
+layout_mode = 2
+text = "Up"
+
+[node name="MoveDown" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1623168595]
+layout_mode = 2
+text = "Down
+"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1294010638]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1555946607]
+layout_mode = 2
+text = "Condition"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=760367692]
+layout_mode = 2
+
+[node name="Global Class" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=28319532]
+layout_mode = 2
+text = "Global Class:"
+
+[node name="GlobalClass" type="TextEdit" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1004792197]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1133651130]
+layout_mode = 2
+
+[node name="Property" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1395904841]
+layout_mode = 2
+text = "Property: "
+
+[node name="TextEdit" type="TextEdit" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1186767839]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1987806048]
+layout_mode = 2
+
+[node name="Value" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=395035979]
+layout_mode = 2
+text = "Value	: "
+
+[node name="TextEdit" type="TextEdit" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=92102616]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1145785606]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Remove"
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/Button" to="." method="queue_free"]

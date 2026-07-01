@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://cf26p538kipnj"]
+
+[ext_resource type="Script" uid="uid://c3or44adwg4jp" path="res://addons/DialogueGraph/pc_option.gd" id="1_03ufi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_03ufi"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.22796646, 0.041256033, 0.060474172, 0.6901961)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_03ufi"]
+font_size = 20
+
+[node name="PCOption" type="MarginContainer" unique_id=1842169933]
+offset_right = 138.0
+offset_bottom = 183.0
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+script = ExtResource("1_03ufi")
+metadata/_custom_type_script = "uid://c3or44adwg4jp"
+
+[node name="Panel" type="Panel" parent="." unique_id=304741130]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_03ufi")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2050106889]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=920942917]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1794657402]
+layout_mode = 2
+text = "Option"
+label_settings = SubResource("LabelSettings_03ufi")
+horizontal_alignment = 1
+
+[node name="Dialogue" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=2007989839]
+layout_mode = 2
+
+[node name="Dialogue" type="Label" parent="MarginContainer/VBoxContainer/Dialogue" unique_id=705594604]
+layout_mode = 2
+text = "Dialogue: "
+
+[node name="TextEdit" type="TextEdit" parent="MarginContainer/VBoxContainer/Dialogue" unique_id=2068100597]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "
+"
+wrap_mode = 1
+
+[node name="AddCondition" type="Button" parent="MarginContainer/VBoxContainer" unique_id=734802730]
+layout_mode = 2
+text = "Add Condition"
+
+[node name="Conditions" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1543983629]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AddModifier" type="Button" parent="MarginContainer/VBoxContainer" unique_id=612921871]
+layout_mode = 2
+text = "Add Modifier"
+
+[node name="Modifiers" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=502052997]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Remove" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1461684111]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Remove"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/AddCondition" to="." method="addCondition"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/AddModifier" to="." method="addModifier"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Remove" to="." method="queue_free"]
